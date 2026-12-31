@@ -1,0 +1,20 @@
+# RanaOS Automated Test Results (T01–T07, T09–T11)
+
+- **Summary**: **10/10 PASSED** (total wall time: `21.12s`)
+- **Date**: `2026-12-31 13:58:31`
+- **Host**: `Linux 6.18.33.2-microsoft-standard-WSL2 x86_64`, `QEMU emulator version 9.1.2`
+- **Machine**: `qemu-system-aarch64 -machine virt,gic-version=2 -cpu cortex-a72 -smp 4 -m 512M`
+- **Command**: `python3 scripts/run_tests.py`
+
+| Case | Description | Status | Time (s) | Key Metrics |
+|------|-------------|--------|----------|-------------|
+| `T01` | Boot, 4-Level MMU, Timer & Memory Allocator (incl. OOM) | **PASS** | 0.57 | [T01] Testing Boot, 4-level MMU, Timer & Memory Allocators... \| [T01] mmu=1 high_va=1 timer_dt=66200us pmm=1 oom=1 heap=1 free_pages=129021 |
+| `T02` | 4-Core SMP Preemptive Scheduler, Spinlock/Mutex & SPSC Ring | **PASS** | 0.88 | [T02] Testing 4-Core SMP Pinning, Spinlock & Mutex Concurrency Stress... \| [T02] online=4 cpu_mask=0xf spin_cnt=200000/200000 mtx_cnt=20000/20000 |
+| `T03` | EL0 User-Mode Isolation, ELF64 Loader, Syscalls & IPC | **PASS** | 1.73 | [T03] Testing EL0 User-Mode Isolation, ELF64 Loader & Syscall Robustness... \| [T03] syscall_test=(pid=5,rc=0) fault_iso=(pid=6,rc=-11,fault=1,far=0xffff000040100000) post_recovery=(pid=7,rc=0) bad_elf=-1 |
+| `T04` | VirtIO-Blk SimpleFS Persistence, Reboot & Corrupt-SB Boundary | **PASS** | 2.59 | [T04] Testing VirtIO-Blk + SimpleFS R/W, Delete & Boundary Errors... \| [T04] rw=1 del=1 bad_path=-22 no_ent=-2 too_big=-28 ; [T04-REBOOT] Verifying cross-reboot file persistence on SimpleFS... \| [T04-REBOOT] read_rc=0 len=8192 match=1 ; [T04-CORRUPT] Verifying SimpleFS rejects corrupted superblock cleanly... \| [T04-CORRUPT] fs_is_mounted=0 (expected 0) |
+| `T05` | Independent BGM & Real-Time Audio Mixer (WAV PCM Verified) | **PASS** | 1.80 | [T05] Testing Independent BGM (Core 2) & Real-Time Audio Mixer... \| [T05] tracks=4 t1='01_haruhikage.wav' t2='02_starlight_run.wav' frames=77824 periods=76 non_silent=70 paused=1 vol_clamp=1 inv=-22 \| WAV({'exists': True, 'sr': 48000, 'ch': 2, 'frames': 69718, 'dur_s': 1.45, 'peak': 18128, 'nonzero_pct': 86.5}) |
+| `T06` | mGBA Emulator Execution, Rendering, Input & Save/Load State | **PASS** | 6.29 | [T06] Testing mGBA Core (Core 1), Rendering, Input & Instant Save/Load... \| [T06] rom='game.gba' frames=19->71->84 fps=3 nonblack=2906 hash=0x0f791051->0x913ff811 save=0 load=0 inv=-22 |
+| `T07` | Concurrent GBA (Core 1) + Independent BGM (Core 2) + HUD | **PASS** | 2.56 | [T07] Testing Concurrent GBA (Core 1) + Independent BGM (Core 2) + HUD (Core 0)... \| [T07] d_gba=54 fps=29 nonblack=2906 hash_chg=1 \| d_gpu=31 \| d_snd=84992 bgm_non_silent=108/108 \| WAV({'exists': True, 'sr': 48000, 'ch': 2, 'frames': 105250, 'dur_s': 2.19, 'peak': 18128, 'nonzero_pct': 96.7}) |
+| `T09` | Priority Inheritance (PIP) Mutex A/B Benchmark & RT Profiler | **PASS** | 1.06 | [T09] Testing Priority Inheritance Protocol (PIP) A/B Benchmark & RT Profiler... \| [T09] A/B wait_H: no_PIP=214ms vs PIP=29ms \| L_prio(no_PIP=5,PIP_boost=1->rest=5) \| boosts=1 \| audio_per=38 misses=4 |
+| `T10` | EL0 VMA Demand Paging (mmap/munmap) & Copy-on-Write fork/waitpid | **PASS** | 0.55 | [T10] Testing EL0 VMA Demand Paging (SYS_MMAP/MUNMAP) & Copy-on-Write SYS_FORK/WAITPID... \| [T10] pid=5 rc=0 \| demand_faults=12 cow_faults=5 in_place=2 shared=26 \| free_delta=0 \| [test_vm.elf] EL0 VMA Demand Paging & COW fork() verification starting (pid=5) \| [test_vm.elf] Part 1 (Demand Paging 4MB->4 pages, reclaim OK): demand_faults=4 phys_used=6 (saved 1020 pages) \| [test_vm.elf] Part 2 (COW fork+waitpid OK): child_pid=6 status=42 shared_pages=26 cow_faults=5 in_place=1 \| [test_vm.elf] PASS |
+| `T11` | Paravirtualized GPU Scheduler (PV-GPU, Quota & FIFO vs PRIO A/B) | **PASS** | 1.31 | [T11] Testing Paravirtualized GPU Scheduler (Multi-Context, Quota, FIFO vs PRIO+Aging)... \| [T11] pid=5 rc=0 \| ring_pa=0x405af000 total_done=25 preempts=3 rej=2 active_ctxs=1->1 backend=Kernel-SW-Fallback \| [test_gpu] A/B FIFO : hi_wait_avg=113780us hi_wait_max=121815us \| [test_gpu] A/B PRIO : hi_wait_avg=1003us hi_wait_max=1509us preempts=3 |

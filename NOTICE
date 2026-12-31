@@ -1,0 +1,76 @@
+RanaOS NOTICE
+=============
+
+This file records licenses and redistribution constraints for materials that
+ship with this repository. The MIT License in `LICENSE` covers only the
+original RanaOS code and documentation.
+
+Original work
+-------------
+- Kernel, EL0 userland, tests, host scripts, phone companion app, synthesized
+  demo tracks (`02_starlight_run.wav`, `03_matcha_breeze.wav`,
+  `04_neon_arcade.wav`), and project documentation.
+  License: MIT. Copyright (c) 2026 RanaOS contributors.
+
+Third-party software
+--------------------
+- mGBA 0.10.3 (`third_party/mgba/`)
+  License: Mozilla Public License 2.0
+  https://github.com/mgba-emu/mgba
+  Modifications for freestanding AArch64 are confined to shim headers; the
+  emulator logic is unchanged. MPL-2.0 source and notices must stay with any
+  redistribution of these files.
+
+- dr_mp3 0.7.5 (`third_party/dr_mp3/dr_mp3.h`)
+  License: MIT-0 / public domain
+  https://github.com/mackron/dr_libs
+
+- Live2D Cubism Core (`third_party/live2d/live2dcubismcore.js`, `.wasm`)
+  License: Live2D Proprietary Software License
+  https://www.live2d.com/eula/live2d-proprietary-software-license-agreement_en.html
+  These runtime files are not covered by MIT.
+
+- Cubism Web Framework / vega-cubism-web runtime
+  (`third_party/live2d/vega-cubism-web-*.mjs`)
+  License: Live2D Cubism SDK Release License / MIT as stated in
+  `third_party/live2d/FRAMEWORK_LICENSE.md`
+
+Demonstration assets with third-party copyright
+----------------------------------------------
+The following files are included so the course demonstration can run out of
+the box. They are NOT licensed under MIT. Redistributors must comply with the
+original rights holders. If a public mirror cannot lawfully redistribute them,
+remove the files and point users to the original sources.
+
+- Live2D model `resources/live2d/003_casual_winter_01_outer/`
+  Character: BanG Dream! / 要乐奈 (Kaname Rāna)
+  Source: https://haneoka.org/intl/zh-CN/live2d/003_casual_winter_01_outer/
+  Copyright: Bushiroad / Craft Egg and related rights holders.
+
+- Background clip `resources/music/01_haruhikage.wav`
+  Work: 「春日影 / Haruhikage」
+  Copyright: original rights holders. Course demonstration only.
+
+- Voice clips `resources/sfx/*.mp3`
+  Taken from the RanaPet voice pack (original filenames
+  `funny_woman.mp3`, `boring_woman.mp3`, `matcha_candy.mp3`, `live_yaru.mp3`).
+  See https://github.com/bolt2012-china/RanaPet
+  Character audio copyright remains with the original rights holders.
+
+- GBA ROM `resources/roms/game.gba`
+  Game: Javreak-Out by Sherlono / JaviSherry
+  Sources: https://github.com/Sherlono/Javreak-Out
+           https://javisherry.itch.io/javreak-out
+  The upstream GitHub repository currently has no SPDX license file.
+  Redistribute only as permitted by the author.
+
+Course materials
+----------------
+This project was completed as the course project of Shanghai Jiao Tong
+University's operating-systems laboratory. It is an original kernel, not a
+fork of ChCore. Courseware and lab skeletons belong to SJTU IPADS:
+
+  https://github.com/SJTU-IPADS/OS-Course-Lab
+  License of that repository: Mulan PSL v2
+
+Do not treat SJTU course materials as part of the MIT grant.

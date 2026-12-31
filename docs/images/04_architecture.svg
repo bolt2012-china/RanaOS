@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </linearGradient>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f472b6"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="920" height="48" rx="10" fill="url(#hdrGrad)" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="40" y="45" fill="#f8fafc" font-size="18" font-weight="700">RanaOS — AArch64 4-Core SMP &amp; Paravirtualized Architecture</text>
+  <text x="920" y="44" text-anchor="end" fill="#93c5fd" font-size="12" font-weight="600">ARMv8-A EL1/EL0 · 4-Level MMU · 5× VirtIO 1.0 · PV-GPU</text>
+
+  <!-- 4-Core Row -->
+  <!-- Core 0 -->
+  <rect x="20" y="80" width="218" height="172" rx="10" fill="#161b22" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="20" y="80" width="218" height="30" rx="10" fill="#0c4a6e"/>
+  <rect x="20" y="100" width="218" height="10" fill="#0c4a6e"/>
+  <text x="34" y="100" fill="#e0f2fe" font-size="13" font-weight="700">CORE 0 · System &amp; UI</text>
+  <text x="226" y="100" text-anchor="end" fill="#7dd3fc" font-size="10.5" font-weight="600">EL1</text>
+  <rect x="32" y="120" width="194" height="32" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="42" y="135" fill="#f1f5f9" font-size="11.5" font-weight="600">UI Compositor (800×600)</text>
+  <text x="42" y="147" fill="#94a3b8" font-size="9.5">Launcher · 2x Blit · HUD · Toast</text>
+  <rect x="32" y="160" width="194" height="36" rx="6" fill="#0f172a" stroke="#c084fc" stroke-opacity="0.6"/>
+  <text x="42" y="175" fill="#e9d5ff" font-size="11.5" font-weight="600">PV-GPU Scheduler (PRIO+Aging)</text>
+  <text x="42" y="189" fill="#94a3b8" font-size="9.5">Multi-Ctx · Quota · Fence · Fallback</text>
+  <rect x="32" y="204" width="194" height="36" rx="6" fill="#0f172a" stroke="#f472b6" stroke-opacity="0.5"/>
+  <text x="42" y="219" fill="#fbcfe8" font-size="11.5" font-weight="600">RanaPet BLE &amp; GICv2 SPI</text>
+  <text x="42" y="233" fill="#94a3b8" font-size="9.5">CRC-8 Frame · 1B JDY-23 · IRQ</text>
+
+  <!-- Core 1 -->
+  <rect x="254" y="80" width="218" height="172" rx="10" fill="#161b22" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="254" y="80" width="218" height="30" rx="10" fill="#78350f"/>
+  <rect x="254" y="100" width="218" height="10" fill="#78350f"/>
+  <text x="268" y="100" fill="#fef3c7" font-size="13" font-weight="700">CORE 1 · GBA Engine</text>
+  <text x="460" y="100" text-anchor="end" fill="#fcd34d" font-size="10.5" font-weight="600">EL1</text>
+  <rect x="266" y="120" width="194" height="44" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.55"/>
+  <text x="276" y="137" fill="#fef3c7" font-size="11.5" font-weight="600">mGBA 0.10.3 Bare-Metal</text>
+  <text x="276" y="152" fill="#94a3b8" font-size="9.5">ARM7TDMI · HLE BIOS · 240×160</text>
+  <rect x="266" y="172" width="194" height="32" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="276" y="187" fill="#e2e8f0" font-size="11" font-weight="600">Instant Save / Load (F5/F6)</text>
+  <text x="276" y="199" fill="#94a3b8" font-size="9.5">397 KB State ↔ SimpleFS</text>
+  <rect x="266" y="210" width="194" height="30" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="276" y="229" fill="#fde68a" font-size="10.5" font-weight="600">Zero-Lock Audio Producer →</text>
+
+  <!-- Core 2 -->
+  <rect x="488" y="80" width="218" height="172" rx="10" fill="#161b22" stroke="#22c55e" stroke-width="1.5"/>
+  <rect x="488" y="80" width="218" height="30" rx="10" fill="#14532d"/>
+  <rect x="488" y="100" width="218" height="10" fill="#14532d"/>
+  <text x="502" y="100" fill="#dcfce7" font-size="13" font-weight="700">CORE 2 · RT Audio</text>
+  <text x="694" y="100" text-anchor="end" fill="#86efac" font-size="10.5" font-weight="600">Prio 1</text>
+  <rect x="500" y="120" width="194" height="44" rx="6" fill="#0f172a" stroke="#22c55e" stroke-opacity="0.55"/>
+  <text x="510" y="137" fill="#dcfce7" font-size="11.5" font-weight="600">3-Ch 48 kHz Stereo Mixer</text>
+  <text x="510" y="152" fill="#94a3b8" font-size="9.5">BGM + GBA SPSC + Voice SFX</text>
+  <rect x="500" y="172" width="194" height="32" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="510" y="187" fill="#e2e8f0" font-size="11" font-weight="600">Real-Time LipSync Envelope</text>
+  <text x="510" y="199" fill="#94a3b8" font-size="9.5">0..1000 RMS → Live2D Mouth</text>
+  <rect x="500" y="210" width="194" height="30" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="510" y="229" fill="#86efac" font-size="10.5" font-weight="600">21.3 ms Period · 8-Slot TX Ring</text>
+
+  <!-- Core 3 -->
+  <rect x="722" y="80" width="218" height="172" rx="10" fill="#161b22" stroke="#c084fc" stroke-width="1.5"/>
+  <rect x="722" y="80" width="218" height="30" rx="10" fill="#4c1d95"/>
+  <rect x="722" y="100" width="218" height="10" fill="#4c1d95"/>
+  <text x="736" y="100" fill="#f3e8ff" font-size="13" font-weight="700">CORE 3 · EL0 Userland</text>
+  <text x="928" y="100" text-anchor="end" fill="#d8b4fe" font-size="10.5" font-weight="600">EL0</text>
+  <rect x="734" y="120" width="194" height="44" rx="6" fill="#0f172a" stroke="#c084fc" stroke-opacity="0.55"/>
+  <text x="744" y="137" fill="#f3e8ff" font-size="11.5" font-weight="600">ELF64 Isolated Processes</text>
+  <text x="744" y="152" fill="#94a3b8" font-size="9.5">shell · petctl · test_vm · test_gpu</text>
+  <rect x="734" y="172" width="194" height="32" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="744" y="187" fill="#e2e8f0" font-size="11" font-weight="600">33 Syscalls via SVC #0</text>
+  <text x="744" y="199" fill="#94a3b8" font-size="9.5">mmap · munmap · fork · waitpid · IPC</text>
+  <rect x="734" y="210" width="194" height="30" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="744" y="229" fill="#d8b4fe" font-size="10.5" font-weight="600">Per-Process TTBR0_EL1 Space</text>
+
+  <!-- SPSC Arrow Core 1 -> Core 2 -->
+  <line x1="472" y1="225" x2="486" y2="225" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrAmber)"/>
+
+  <!-- Shared Kernel Core Bar -->
+  <rect x="20" y="268" width="920" height="82" rx="10" fill="#131c2e" stroke="#334155" stroke-width="1.5"/>
+  <text x="36" y="290" fill="#38bdf8" font-size="12.5" font-weight="700">KERNEL CORE SUBSYSTEMS (EL1 High-Half VA 0xFFFF0000_40000000)</text>
+
+  <rect x="34" y="300" width="206" height="38" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <text x="44" y="316" fill="#e2e8f0" font-size="11" font-weight="600">Memory &amp; Virtual Memory</text>
+  <text x="44" y="330" fill="#94a3b8" font-size="9.5">PMM Refcount · VMA · Demand · COW</text>
+
+  <rect x="252" y="300" width="218" height="38" rx="6" fill="#0f172a" stroke="#22c55e" stroke-opacity="0.4"/>
+  <text x="262" y="316" fill="#e2e8f0" font-size="11" font-weight="600">Preemptive SMP + PIP Mutex</text>
+  <text x="262" y="330" fill="#94a3b8" font-size="9.5">1 kHz Tick · Priority Inheritance · IPI</text>
+
+  <rect x="482" y="300" width="212" height="38" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.4"/>
+  <text x="492" y="316" fill="#e2e8f0" font-size="11" font-weight="600">SimpleFS Persistent FS</text>
+  <text x="492" y="330" fill="#94a3b8" font-size="9.5">32 MB Disk · 4 KB Blocks · ROM/WAV</text>
+
+  <rect x="706" y="300" width="220" height="38" rx="6" fill="#0f172a" stroke="#f472b6" stroke-opacity="0.4"/>
+  <text x="716" y="316" fill="#e2e8f0" font-size="11" font-weight="600">Trap &amp; Fault Isolation</text>
+  <text x="716" y="330" fill="#94a3b8" font-size="9.5">Atomic DAIF Mask · EL0 SIGSEGV</text>
+
+  <!-- VirtIO & PV-GPU Hardware Layer -->
+  <rect x="20" y="366" width="920" height="72" rx="10" fill="#161b22" stroke="#334155" stroke-width="1.5"/>
+  <text x="36" y="387" fill="#94a3b8" font-size="11.5" font-weight="700">PARAVIRTUALIZED DEVICE &amp; DMA TRANSPORT LAYER (VirtIO 1.0 Modern MMIO + Shared RAM Ring)</text>
+
+  <rect x="34" y="396" width="136" height="32" rx="6" fill="#1e293b" stroke="#64748b"/>
+  <text x="102" y="416" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600">VirtIO-Blk (32MB)</text>
+
+  <rect x="182" y="396" width="150" height="32" rx="6" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="257" y="416" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="600">VirtIO-GPU (800×600)</text>
+
+  <rect x="344" y="396" width="138" height="32" rx="6" fill="#1e293b" stroke="#64748b"/>
+  <text x="413" y="416" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600">VirtIO-Input (Kbd)</text>
+
+  <rect x="494" y="396" width="146" height="32" rx="6" fill="#1e293b" stroke="#22c55e"/>
+  <text x="567" y="416" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">VirtIO-Sound (48kHz)</text>
+
+  <rect x="652" y="396" width="132" height="32" rx="6" fill="#1e293b" stroke="#f472b6"/>
+  <text x="718" y="416" text-anchor="middle" fill="#fbcfe8" font-size="11" font-weight="600">VirtIO-Serial (2P)</text>
+
+  <rect x="796" y="396" width="130" height="32" rx="6" fill="#2e1065" stroke="#c084fc"/>
+  <text x="861" y="416" text-anchor="middle" fill="#e9d5ff" font-size="11" font-weight="600">PV-GPU DMA Ring</text>
+
+  <!-- Host / Physical World Layer -->
+  <rect x="20" y="454" width="920" height="70" rx="10" fill="#0f172a" stroke="#1e3a5f" stroke-width="1.5"/>
+  <text x="36" y="475" fill="#7dd3fc" font-size="11.5" font-weight="700">HOST BRIDGE &amp; PHYSICAL HARDWARE (Zero-Copy Shared RAM · WebSocket · Web Bluetooth)</text>
+
+  <rect x="34" y="484" width="280" height="30" rx="6" fill="#172554" stroke="#38bdf8" stroke-opacity="0.6"/>
+  <text x="174" y="503" text-anchor="middle" fill="#e0f2fe" font-size="11" font-weight="600">Web GUI Canvas + 48 kHz Web Audio API</text>
+
+  <rect x="330" y="484" width="296" height="30" rx="6" fill="#3b0764" stroke="#c084fc" stroke-opacity="0.7"/>
+  <text x="478" y="503" text-anchor="middle" fill="#f3e8ff" font-size="11" font-weight="600">Hardware WebGL2 · Cubism 5 Live2D (Raana)</text>
+
+  <rect x="642" y="484" width="284" height="30" rx="6" fill="#4c0519" stroke="#f472b6" stroke-opacity="0.7"/>
+  <text x="784" y="503" text-anchor="middle" fill="#fce7f3" font-size="11" font-weight="600">RanaPet STM32 Quadruped Robot (JDY-23 BLE)</text>
+
+  <!-- Vertical Connectors -->
+  <line x1="257" y1="428" x2="257" y2="482" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrCyan)"/>
+  <line x1="567" y1="428" x2="290" y2="482" stroke="#22c55e" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrGreen)"/>
+  <line x1="861" y1="428" x2="540" y2="482" stroke="#c084fc" stroke-width="1.6" marker-end="url(#arrCyan)"/>
+  <line x1="718" y1="428" x2="760" y2="482" stroke="#f472b6" stroke-width="1.6" marker-end="url(#arrPink)"/>
+</svg>

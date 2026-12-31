@@ -1,0 +1,14 @@
+build/
+resources/disk.img
+__pycache__/
+*.pyc
+*.zip
+*.wav
+!resources/music/*.wav
+/out.wav
+.DS_Store
+*.o
+*.d
+*.elf
+*.bin
+*.img
